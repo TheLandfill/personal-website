@@ -84,7 +84,7 @@
 			.divider {
 				width: 1ch;
 				min-width: 1ch !important;
-				background-color: #000000;
+				background-color: #00000000;
 			}
 			#constraints-to-hypothesis {
 				width: 100%;
@@ -96,7 +96,7 @@
 				margin: 0 auto;
 			}
 			#constraints-to-hypothesis td {
-				border: 2px solid #000000;
+				border: 2px solid #00000000;
 				min-width: 5ch;
 			}
 			#total-priors {
@@ -111,7 +111,13 @@
 			}
 			.perc-prob {
 				text-align: right;
-			};
+				padding-left: 2ch;
+			}
+			#return-to-menu {
+				text-align: center;
+				width: 100%;
+				margin-bottom: 1em;
+			}
 		</style>
 		<!--<link rel="stylesheet" href="/css/canvas.css">-->
 		<title>Joseph Mellor's Personal Website</title>
@@ -962,36 +968,41 @@
 
 			function show_examples() {
 				let str = `
-			<h2>Hypothesis Evaluator</h2>
-			<p>This webpage evaluates the plausibility of different hypotheses
-			given constraints and evidence. You will likely need to be on a
-			screen wide enough to handle the tables generated. Click a button
-			below to see an example.;
-			`
+					<h2>Hypothesis Evaluator</h2>
+					<p>This webpage evaluates the plausibility of different
+					hypotheses given constraints and evidence. You will likely
+					need to be on a screen wide enough to handle the tables
+					generated. Click a button below to see an example.
+					</p>`;
 				str += `<div><table id="example-table"><tr>`;
 				let scenarios = [
-					{ name: "Moon Landing",      func: "moon_landing()" },
-					{ name: "Vaccine Efficacy",  func: "vacc_prevent()" },
-					{ name: "Climate Change",    func: "moon_landing()" },
-					{ name: "Relativity",        func: "moon_landing()" },
-					{ name: "Creationism",       func: "moon_landing()" },
-					{ name: "Cheated on Test",   func: "moon_landing()" },
-					{ name: "Flat Earth",        func: "moon_landing()" },
-					{ name: "Homeopathy",        func: "moon_landing()" },
-					{ name: "Nigerian Prince",   func: "moon_landing()" },
-					{ name: "Hyperdiffusion",    func: "moon_landing()" },
-					{ name: "Astrology",         func: "moon_landing()" },
-					{ name: "Ghosts",            func: "moon_landing()" },
+					{ name: "Moon Landing",      filename: "moon-landing" },
+					{ name: "Vaccine Efficacy",  filename: "vaccine-efficacy" },
+					{ name: "Climate Change",    filename: null },
+					{ name: "Relativity",        filename: null },
+					{ name: "Creationism",       filename: null },
+					{ name: "Cheated on Test",   filename: null },
+					{ name: "Flat Earth",        filename: null },
+					{ name: "Homeopathy",        filename: null },
+					{ name: "Nigerian Prince",   filename: null },
+					{ name: "Hyperdiffusion",    filename: null },
+					{ name: "Astrology",         filename: null },
+					{ name: "Ghosts",            filename: null },
 				];
 				for (let scenario = 0; scenario < scenarios.length; scenario++) {
 					let cur_scenario = scenarios[scenario];
+					let filename = cur_scenario.filename;
+					if (filename !== null) {
+						filename = `'${filename}'`;
+					}
 					str += `<td><button
-					onclick="${cur_scenario.func}">${cur_scenario.name}</button></td>`;
+					onclick="json_to_example(${filename})">${cur_scenario.name}</button></td>`;
 					if (scenario % 4 === 3) {
 						str += "</tr><tr>";
 					}
 				}
 				str += "</tr></table></div>";
+				str += `<div id="example-not-implemented"></div>`;
 				document.getElementById("content").innerHTML = str;
 			}
 
@@ -1002,6 +1013,9 @@
 			given constraints and evidence. You will likely need to be on a
 			screen wide enough to handle the tables generated.
 			</p>
+			<div id="return-to-menu">
+				<button onclick="reset_prompt_one()">Return to Menu</button>
+			</div>
 			<h3>Hypotheses</h3>
 			<p>Put your list of hypotheses in the table below along with an
 			abbreviation so you can identify it later. There will always be an
@@ -1131,120 +1145,79 @@
 				}
 			}
 
-			function moon_landing() {
-				const moon_short_hyp = [ "R", "F" ];
-				const moon_hyp = [ "The Moon Landing Happened", "NASA Faked the Moon Landing" ];
-				const moon_short_cons = [ "RT", "VT", "FT", "VA" ];
-				const moon_cons_prior = [ 95, 95, 5, 5 ];
-				const moon_cons = [
-					"Rocket Technology of the Time Was Advanced Enough to Support the Moon Landing",
-					"Video Technology of the Time Was Advanced Enough to Broadcast the Moon Landing",
-					"Film Technology Was Advanced Enough to Fake the Moon Landing",
-					"Van Allen Belts Would Kill Astronauts"
-				];
-				const moon_short_evidence = [ "MR", "SU", "LV", "LI", "FD",
-					"DT", "CS" ];
-				const moon_evidence = [
-					"NASA Would Claim They Have Rocks From the Moon",
-					"The Soviet Union Claimed the US Went to the Moon",
-					"They Would Broadcast Live Video of the Moon Landing",
-					"The Photos Have the Expected Lighting",
-					"The Astronauts Did Not Receive a Fatal Dose of Radiation",
-					"The Dust Would Have Parabolic Paths When Up in the Air",
-					"No One Actually Involved Claimed the Moon Landing Was a Hoax"
-				];
-				const moon_cons_to_hyp = [
-					[  5,  5 ],
-					[  5,  5 ],
-					[  5, 90 ],
-					[  5, 90 ],
-					[  5,  5 ],
-					[  5,  5 ],
-					[  5, 90 ],
-					[  5, 90 ],
-					[  5,  5 ],
-					[  5,  5 ],
-					[  5, 90 ],
-					[  5, 90 ],
-					[ 90,  5 ],
-					[  5,  5 ],
-					[ 47, 47 ],
-					[  5, 90 ]
-				];
-				const moon_hyp_to_ev = [
-					[ 95, 95, 95, 95, 95, 95, 95 ],
-					[ 75,  5, 95, 25, 95,  5,  5 ],
-				];
-				fill_example(moon_short_hyp, moon_hyp, moon_short_cons,
-					moon_cons_prior, moon_cons, moon_short_evidence,
-					moon_evidence, moon_cons_to_hyp, moon_hyp_to_ev);
+			function reset_prompt_one() {
+				document.getElementById("return-to-menu").innerHTML =
+				 `<div>Are you sure?</div>
+					<div><button onclick="reset_prompt_two(true)">Yes</button>
+				<button onclick="reset_prompt_two(false)">No</button></div>`;
 			}
 
-			function vacc_prevent() {
-				const vaccine_short_hyp = [ "GOOD", "BAD" ];
-				const vaccine_hyp = [
-					"Vaccines Are Effective Ways of Preventing Disease",
-					"Vaccines Do Not Prevent Diseases"
-				];
-				const vaccine_short_cons = [ "GTD", "MIS", "ACT", "TRG" ];
-				const vaccine_cons = [
-					"Diseases are Caused By Germs",
-					"People Can Develop Immunity to Diseases After Infection",
-					"Cells in the Immune System Take Proteins to Lymph Nodes to Activate Memory Cells",
-					"Vaccines Trigger an Immune Response With Proteins"
-				];
-				const vaccine_cons_prior = [ 95, 95, 95, 95 ];
-				const vaccine_short_evidence = [
-					"SPX",
-					"POL",
-					"DIP",
-					"HIB",
-					"MEA",
-					"PER",
-					"TET",
-					"COV",
-					"WKF",
-					"OTH",
-				];
-				const vaccine_evidence = [
-					"Smallpox Has Been Eradicated After Mass Vaccination",
-					"Polio Has Been Eradicated After Mass Vaccination",
-					"Diphtheria Has Been Eradicated After Mass Vaccination",
-					"Haemophilus Influenzae Type B Has Been Eradicated After Mass Vaccination",
-					"Measles Cases Decreased from 3-4 Million Americans Per Year to a Few Thousand",
-					"Pertussis Went from Killing Around 8,000 People in the US to Fewer than Twenty",
-					"Tetanus Has Been Mostly Eradicated and Mostly Affects Unvaccinated People",
-					"People Who Got a COVID Vaccine Were Significantly Less Likely to Get COVID and Severe Symptoms",
-					"Andrew Wakefield is the Most Obvious Grifter of All Time",
-					"There are Like Ten Other Diseases I Can't Put Here Because This Web App Only Accepts Ten Pieces of Evidence"
-				];
-				const vaccine_cons_to_hyp = [
-					[  5, 90 ],
-					[  5, 90 ],
-					[  5, 90 ],
-					[  5, 90 ],
-					[  5, 90 ],
-					[  5, 90 ],
-					[  5, 90 ],
-					[  5, 90 ],
-					[  5, 90 ],
-					[  5, 90 ],
-					[  5, 90 ],
-					[  5, 90 ],
-					[  5, 90 ],
-					[  5, 90 ],
-					[  5, 90 ],
-					[ 90,  5 ],
-				];
-				const vaccine_hyp_to_ev = [
-					[ 95, 95, 95, 95, 95, 95, 95, 95, 95, 95 ],
-					[  5,  5,  5,  5,  5,  5,  5,  5,  5,  5 ],
-				];
-				fill_example(vaccine_short_hyp, vaccine_hyp,
-					vaccine_short_cons, vaccine_cons_prior, vaccine_cons,
-					vaccine_short_evidence, vaccine_evidence,
-					vaccine_cons_to_hyp, vaccine_hyp_to_ev);
+			function reset_prompt_two(yes) {
+				if (yes) {
+					document.getElementById("content").innerHTML = `
+						<h2>Hypothesis Evaluator</h2>
+						<p>This webpage evaluates the plausibility of different
+						hypotheses given constraints and evidence. Click one of
+						the three buttons below to get started. You will likely
+						need to be on a screen wide enough to handle the tables
+						generated.
+						</p>
+						<div style="text-align: center;">
+							<button onclick="tutorial_mode()">Tutorial</button>
+							<button onclick="show_examples()">Examples</button>
+							<button onclick="standard_mode()">Standard</button>
+						</div>`;
+						num_hypotheses = 1;
+						hypotheses = [""];
+						short_hypotheses = [""];
+						num_constraints = 1;
+						constraints = [""];
+						short_constraints = [""];
+						num_evidence = 1;
+						evidence = [""];
+						short_evidence = [""];
+						constraint_prior_probabilities = [default_prob];
+						world_probabilities = [];
+						cons_to_hyp = [];
+						hyp_prior_probabilities = [];
+						hyp_post_prob = [];
+						hyp_to_ev = [[default_prob]];
+						cur_constraints_state = "";
+						cur_hypotheses_state = "";
+				} else {
+					document.getElementById("return-to-menu").innerHTML =
+					`<button onclick="reset_prompt_one()">Return to Menu</button>`;
+				}
 			}
+
+			function json_to_example(filename) {
+				if (filename === null) {
+					document.getElementById("example-not-implemented").innerHTML
+						= "<p>That example is not implemented yet.</p>";
+					return;
+				}
+				fetch(`${filename}.json`).then(
+					response => response.json()
+				).then(data => {
+					const json_short_hyp = data["order"]["hypotheses"];
+					const json_hyp = json_short_hyp.map(str =>
+						data["hypotheses"][str]);
+					const json_short_cons = data["order"]["constraints"];
+					const json_cons_prior = json_short_cons.map(str =>
+						data["constraints"][str]["prior"]);
+					const json_cons = json_short_cons.map(str =>
+						data["constraints"][str]["full"]);
+					const json_short_evidence = data["order"]["evidence"];
+					const json_evidence = json_short_evidence.map(str =>
+						data["evidence"][str]);
+					const json_cons_to_hyp = data["constraints to hypotheses"];
+					const json_hyp_to_ev = data["hypothesis to evidence"];
+					fill_example(json_short_hyp, json_hyp, json_short_cons,
+						json_cons_prior, json_cons, json_short_evidence,
+						json_evidence, json_cons_to_hyp, json_hyp_to_ev);
+				});
+			}
+
 		</script>
 	</body>
 </html>

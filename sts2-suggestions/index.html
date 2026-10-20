@@ -173,7 +173,7 @@
 					String(val).slice(1);
 			}
 
-			function print_notes(name, notes) {
+			function print_notes(name, notes, video) {
 				html = `<h3>The ${capitalize_first_letter(name)}</h3>`;
 				if (notes != null) {
 					html += "<ul>"
@@ -181,6 +181,10 @@
 						html += `<li>${notes[i]}</li>`;
 					}
 					html += "</ul>";
+				}
+				if (video !== undefined) {
+					html += "<h4>Video Explanation</h4>";
+					html += `<div style="text-align: center">${video}</div>`;
 				}
 				return html;
 			}
@@ -238,10 +242,11 @@
 			function load_character_data(name, cards) {
 				let notes;
 				let selector;
+				let video = null;
 				fetch(`${name}.json`).then(
 					response => response.json()
 				).then(json => {
-					notes = print_notes(name, json["notes"]);
+					notes = print_notes(name, json["notes"], json["video"]);
 					gen_scores(json["cards"], cards);
 					selector = print_cards(cards);
 				}).then(() => {
@@ -296,6 +301,7 @@
 						};
 					}
 				).sort((a, b) => b["rank"] - a["rank"]);
+				console.log(JSON.stringify(sorted_cards));
 				elem = document.getElementById("card-ranking");
 				let prev_tier = sorted_cards[0]["tier"];
 				let str = `<div class="tier tier-${prev_tier}">`;

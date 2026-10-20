@@ -1,4 +1,5 @@
 {
+	"video"    : "<iframe style=\"margin: 0 auto;\" width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/bl-mt0hwU8U\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>",
 	"notes"    : [
 		"Wants a lot of energy",
 		"Burst draw isn't great",
@@ -11,45 +12,76 @@
 	"cards" : {
 		"S" : [
 			{
-				"name"     : "Demesne",
-				"effects"  : {
-					"energy"         : -3,
-					"cards to draw"  :  1,
-					"energy reserve" :  1,
-					"ethereal"       :  true
+				"name"      : "Demesne",
+				"type"      : "Power",
+				"rarity"    : "Rare",
+				"effects"   : {
+					"self"  : {
+						"energy"         : -3
+					},
+					"turn" : {
+						"cards to draw"  :  1,
+						"energy reserve" :  1,
+						"trigger"        : "turn start"
+					}
 				},
-				"effects+" : {
-					"energy"         : -2
+				"effects+"  : {
+					"self"  : {
+						"energy"         : -2
+					}
 				},
-				"notes"    : [
+				"keywords"  : [ "Ethereal" ],
+				"keywords+" : [ "Ethereal" ],
+				"notes"     : [
 					"High priority upgrade",
 					"Duplication on Demesne wins fights immediately"
 				]
 			},
 			{
-				"name"     : "Friendship",
-				"effects"  : {
-					"energy"         : -1,
-					"strength"       : -2,
-					"target"         : "self",
-					"energy reserve" :  1
+				"name"      : "Friendship",
+				"type"      : "Power",
+				"rarity"    : "Uncommon",
+				"effects"   : {
+					"self"  : {
+						"energy"         : -1,
+						"strength"       : -2,
+						"energy reserve" :  1
+					}
 				},
-				"effects+" : {
-					"strength"       : -1
+				"effects+"  : {
+					"self"  : {
+						"strength"       : -1
+					}
 				},
-				"notes"    : [ "Upgrade is not needed", "Can mess with multiattacks" ]
+				"keywords"  : [],
+				"keywords+" : [],
+				"notes"     : [ "Upgrade is not needed", "Can mess with multiattacks" ]
 			},
 			{
 				"name"     : "Neurosurge",
+				"type"     : "Power",
+				"rarity"   : "Rare",
 				"effects"  : {
-					"energy"             :  3,
-					"cards in hand"      :  2,
-					"doom per turn"      :  3,
-					"target"             : "self"
+					"self" : {
+						"self" : {
+							"energy" :  3,
+							"draw"   :  2,
+							"doom" : {
+								"doom"    :  3,
+								"trigger" : "turn start"
+							}
+						}
+					}
 				},
 				"effects+" : {
-					"energy"             :  4
+					"self" : {
+						"self" : {
+							"energy" :  4
+						}
+					}
 				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Effectively an extra turn",
 					"Works with Death's Door",
@@ -58,28 +90,50 @@
 				]
 			},
 			{
-				"name"     : "Call of the Void",
-				"effects"  : {
-					"energy"                 : -1,
-					"cards created per turn" :  1
+				"name"      : "Call of the Void",
+				"type"      : "Power",
+				"rarity"    : "Rare",
+				"effects"   : {
+					"self"  : {
+						"self" : {
+							"energy" : -1
+						},
+						"card creation" : {
+							"random"        :  1,
+							"card keywords" : [ "Ethereal" ],
+							"trigger"       : "turn start",
+							"location"      : "hand"
+						}
+					}
 				},
-				"effects+" : {
-					"innate" : true
-				},
-				"notes"    : [
+				"effects+"  : {},
+				"keywords"  : [],
+				"keywords+" : [ "Innate" ],
+				"notes"     : [
 					"Applies Ethereal to the card created",
 					"Good with Banshee's Cry"
 				]
 			},
 			{
 				"name"     : "Sleight of Flesh",
+				"type"     : "Power",
+				"rarity"   : "Uncommon",
 				"effects"  : {
-					"energy"        : -2,
-					"debuff damage" :  9
+					"self" : {
+						"energy"  : -2
+					},
+					"enemy" : {
+						"damage"  :  9,
+						"trigger" : "debuff"
+					}
 				},
 				"effects+" : {
-					"debuff damage" : 13
+					"enemy" : {
+						"damage" : 13
+					}
 				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Scales damage into endgame",
 					"Works with so much of what Necrobinder does"
@@ -87,30 +141,49 @@
 			},
 			{
 				"name"     : "Putrefy",
+				"type"     : "Skill",
+				"rarity"   : "Uncommon",
 				"effects"  : {
-					"energy"     : -1,
-					"target"     : "enemy",
-					"weak"       :  2,
-					"vulnerable" :  2
+					"self" : {
+						"energy"     : -1
+					},
+					"enemy" : {
+						"weak"       :  2,
+						"vulnerable" :  2
+					}
 				},
 				"effects+" : {
-					"weak"       :  3,
-					"vulnerable" :  3
+					"enemy" : {
+						"weak"       :  3,
+						"vulnerable" :  3
+					}
 				},
+				"keywords"  : [ "Exhaust" ],
+				"keywords+" : [ "Exhaust" ],
 				"notes"    : [
 					"Applies Weak and Vulnerable"
 				]
 			},
 			{
 				"name"     : "Danse Macabre",
+				"type"     : "Power",
+				"rarity"   : "Uncommon",
 				"effects"  : {
-					"energy"  : -1,
-					"block"   :  4,
-					"trigger" : "spend at least two energy"
+					"self" : {
+						"energy"  : -1
+					},
+					"block" : {
+						"block"   :  4,
+						"trigger" : "play >2 energy card"
+					}
 				},
 				"effects"  : {
-					"block"   :  6
+					"block" : {
+						"block"   :  6
+					}
 				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Combos with Borrowed Time",
 					"Can pick speculatively, but might not want to pick in Act One"
@@ -118,27 +191,55 @@
 			},
 			{
 				"name"     : "Lethality",
+				"type"     : "Power",
+				"rarity"   : "Uncommon",
 				"effects"  : {
-					"energy"                    : -1,
-					"first attack damage boost" : 50,
-					"ethereal"                  : true
+					"self" : {
+						"energy" : -1
+					},
+					"enemy" : {
+						"damage boost" :  50,
+						"trigger"      : "first attack"
+					}
 				},
 				"effects+" : {
-					"first attack damage boost" : 75
+					"enemy" : {
+						"damage boost" :  75
+					}
 				},
-				"notes"    : [ "Fixes Friendship's Debuff", "Good with Reaper Form", "Good with Prep Time", "Applies to all attacks, including Osty attacks" ]
+				"keywords"  : [],
+				"keywords+" : [],
+				"notes"    : [
+					"Fixes Friendship's Debuff",
+					"Good with Reaper Form",
+					"Good with Prep Time",
+					"Applies to all attacks, including Osty attacks"
+				]
 			},
 			{
 				"name"     : "Delay",
+				"type"     : "Skill",
+				"rarity"   : "Uncommon",
 				"effects"  : {
-					"energy"           : -2,
-					"block"            : 11,
-					"energy next turn" :  1
+					"self" : {
+						"energy" : -2,
+						"block"  : 11
+					},
+					"next turn" : {
+						"energy"  :  1,
+						"trigger" : "next turn"
+					}
 				},
 				"effects+" : {
-					"block"            : 13,
-					"energy next turn" :  2
+					"self":  {
+						"block" : 13
+					},
+					"next turn" : {
+						"energy" :  2
+					}
 				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Upgrade is really good",
 					"Works with Danse Macabre",
@@ -147,42 +248,59 @@
 			},
 			{
 				"name"     : "Reanimate",
+				"type"     : "Skill",
+				"rarity"   : "Rare",
 				"effects"  : {
-					"energy"  : -3,
-					"exhaust" : true,
-					"summon"  : 20
+					"self" : {
+						"energy"  : -3,
+						"summon"  : 20
+					}
 				},
 				"effects+" : {
-					"summon"  : 25
+					"self" : {
+						"summon"  : 25
+					}
 				},
+				"keywords"  : [ "Exhaust" ],
+				"keywords+" : [ "Exhaust" ],
 				"notes"    : [
 					"Good for a large Osty",
 					"Good for being duplicated",
 					"Electric Shrymp allows you to automatically play this card at the start of a fight",
-					"Only ignore if you don't have the energy or doing anything with Summon"
+					"Only ignore if you don't have the energy or not doing anything with Summon"
 				]
 			},
 			{
 				"name"     : "Enfeebling Touch",
+				"type"     : "Skill",
+				"rarity"   : "Uncommon",
 				"effects"  : {
 					"energy"   : -1,
-					"ethereal" : true,
 					"strength" : -8,
 					"target"   : "enemy"
 				},
 				"effects+" : {
 					"strength" : -11
 				},
+				"keywords"  : [ "Ethereal" ],
+				"keywords+" : [ "Ethereal" ],
 				"notes"    : [ "Ethereal synergy", "Good with Banshee's Cry", "Good with Spirit of Ash" ]
 			},
 			{
 				"name"     : "Defy",
+				"type"     : "Skill",
+				"rarity"   : "Common",
 				"effects"  : {
-					"energy"    : -1,
-					"ethereal"  : true,
-					"block"     : 6,
-					"weak"      : 1
+					"self" : {
+						"energy"    : -1,
+						"block"     :  6
+					},
+					"enemy" : {
+						"weak"      : 1
+					}
 				},
+				"keywords"  : [ "Ethereal" ],
+				"keywords+" : [ "Ethereal" ],
 				"notes"    : [
 					"Can do huge block",
 					"Good with Spirit of Ash",
@@ -191,13 +309,20 @@
 			},
 			{
 				"name"     : "Reaper Form",
+				"type"     : "Power",
+				"rarity"   : "Rare",
 				"effects"  : {
-					"energy"                : -3,
-					"doom bonus to attacks" :  1
+					"self" : {
+						"energy" : -3
+					},
+					"doom" : {
+						"doom multiplier" :  1,
+						"trigger" : "attack"
+					}
 				},
-				"effects+" : {
-					"retain" : true
-				},
+				"effects+" : {},
+				"keywords"  : [],
+				"keywords+" : [ "Retain" ],
 				"notes"    : [
 					"Doubles effective damage",
 					"Good with No Escape",
@@ -208,17 +333,31 @@
 			},
 			{
 				"name"     : "Bone Shards",
+				"type"     : "Attack",
+				"rarity"   : "Uncommon",
 				"effects"  : {
-					"energy"      : -1,
-					"osty health" :  0,
-					"osty damage" :  9,
-					"block"       :  9,
-					"target"      : "all enemies"
+					"self" : {
+						"energy"  : -1,
+						"block"   :  9
+					},
+					"all enemies" : {
+						"damage"  :  9,
+						"source"  : "osty"
+					},
+					"osty" : {
+						"health"  : "to zero"
+					}
 				},
 				"effects+" : {
-					"osty damage" : 12,
-					"block"       : 12
+					"self" : {
+						"block"   : 12
+					},
+					"all enemies" : {
+						"damage"  : 12
+					}
 				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Great upgrade",
 					"Powerful early game",
@@ -228,13 +367,24 @@
 			},
 			{
 				"name"     : "Pagestorm",
+				"type"     : "Power",
+				"rarity"   : "Uncommon",
 				"effects"  : {
-					"energy"                : -1,
-					"card draw on ethereal" :  1
+					"self" : {
+						"energy" : -1
+					},
+					"draw" : {
+						"card draw" :  1,
+						"trigger"   : "ethereal draw"
+					}
 				},
 				"effects+" : {
-					"energy"                :  0
+					"self" : {
+						"energy" :  0
+					}
 				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Gives passive draw",
 					"Good with Call of the Void",
@@ -243,15 +393,28 @@
 			},
 			{
 				"name"     : "Banshee's Cry",
+				"type"     : "Attack",
+				"rarity"   : "Rare",
 				"effects"  : {
-					"energy"                      : -9,
-					"damage"                      : 33,
-					"all enemies"                 : true,
-					"energy cost on etheral play" : -2
+					"self" : {
+						"energy" : -9
+					},
+					"all enemies" : {
+						"damage" : 33
+					},
+					"energy cost" : {
+						"energy cost" :  -2,
+						"trigger"     : "ethereal play",
+						"active"      : "always"
+					}
 				},
 				"effects+" : {
-					"energy"                      : -7
+					"self" : {
+						"energy" : -7
+					}
 				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Works well with Lethality",
 					"Needs Ethereal cards"
@@ -259,37 +422,53 @@
 			},
 			{
 				"name"     : "Shared Fate",
+				"type"     : "Skill",
+				"rarity"   : "Rare",
 				"effects"  : {
-					"general" : {
-						"exhaust"       : true
-					},
 					"self" : {
-						"strength"      : -2
+						"strength" : -2
 					},
 					"enemy" : {
-						"strength"      : -2
+						"strength" : -2
 					}
 				},
 				"effects+" : {
 					"enemy" : {
-						"strength"      : -3
+						"strength" : -3
 					}
 				},
+				"keywords"  : [ "Exhaust" ],
+				"keywords+" : [ "Exhaust" ],
 				"notes"    : [
 					"Hard counters Dorito, Entomancer, and Aeonglass"
 				]
 			},
 			{
 				"name"     : "Capture Spirit",
+				"type"     : "Skill",
+				"rarity"   : "Uncommon",
 				"effects"  : {
-					"energy"             : -1,
-					"hp"                 : -3,
-					"souls in draw pile" :  3
+					"self" : {
+						"energy" : -1
+					},
+					"enemy" : {
+						"hp" : -3
+					},
+					"card creation" : {
+						"Soul"     :  3,
+						"location" : "Draw Pile"
+					}
 				},
 				"effects+" : {
-					"hp"                 : -4,
-					"souls in draw pile" :  4
+					"enemy" : {
+						"hp" : -4
+					},
+					"card creation" : {
+						"Soul" :  4
+					}
 				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Good with passive draw",
 					"Just don't play on Dorito and Aeonglass"
@@ -297,30 +476,54 @@
 			},
 			{
 				"name"     : "Deathbringer",
+				"type"     : "Skill",
+				"rarity"   : "Uncommon",
 				"effects"  : {
-					"energy"      : -2,
-					"doom"        : 21,
-					"weak"        :  1,
-					"all enemies" : true
+					"self" : {
+						"energy"      : -2
+					},
+					"all enemies" : {
+						"doom"        : 21,
+						"weak"        :  1
+					}
 				},
 				"effects+" : {
-					"doom"        : 21
+					"all enemies" : {
+						"doom"        : 26
+					}
 				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [ "Strips two artifact off enemies" ]
 			},
 			{
 				"name"     : "Dirge",
+				"type"     : "Skill",
+				"rarity"   : "Uncommon",
 				"effects"  : {
-					"exhaust"             : true,
-					"energy"              : "x",
-					"summon"              : "3 x",
-					"souls in draw pile"  : "x"
+					"self" : {
+						"energy" : "-x"
+					},
+					"summon" : {
+						"summon"        :  3,
+						"times applied" : "x"
+					},
+					"card creation" : {
+						"Soul"     : "x",
+						"location" : "Draw Pile"
+					}
 				},
 				"effects+" : {
-					"summon"              : "3 x",
-					"souls in draw pile"  : 0,
-					"souls+ in draw pile" : "x"
+					"summon" : {
+						"summon" : 4
+					},
+					"card creation" : {
+						"Soul"  :  0,
+						"Soul+" : "x"
+					}
 				},
+				"keywords"  : [ "Exhaust" ],
+				"keywords+" : [ "Exhaust" ],
 				"notes"    : [
 					"Provides block and draw at the same time",
 					"Helps build Osty",
@@ -332,13 +535,25 @@
 			},
 			{
 				"name"     : "Spirit of Ash",
+				"type"     : "Power",
+				"rarity"   : "Rare",
 				"effects"  : {
-					"energy"                 : -1,
-					"block on ethereal play" :  4
+					"self" : {
+						"energy" : -1
+					},
+					"block" : {
+						"block"   :  4,
+						"trigger" : "ethereal play",
+						"active"  : "after"
+					}
 				},
 				"effects+" : {
-					"block on ethereal play" :  5
+					"block" : {
+						"block"   :  5
+					}
 				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Good with Defy",
 					"Good with Call of the Void",
@@ -351,15 +566,22 @@
 		"A" : [
 			{
 				"name"     : "Eradicate",
+				"type"     : "Attack",
+				"rarity"   : "Rare",
 				"effects"  : {
-					"retain"        :  true,
-					"energy"        : "x",
-					"damage"        :  11,
-					"times applied" : "x"
+					"self" : {
+						"energy" : "-x"
+					},
+					"enemy" : {
+						"damage" :  11,
+						"times applied" : "x"
+					}
 				},
 				"effects+" : {
 					"damage"        :  14
 				},
+				"keywords"  : [ "Retain" ],
+				"keywords+" : [ "Retain" ],
 				"notes"    : [
 					"Good with big energy burst turns",
 					"Best in Act One",
@@ -375,13 +597,26 @@
 			},
 			{
 				"name"     : "Fetch",
+				"type"     : "Attack",
+				"rarity"   : "Uncommon",
 				"effects"  : {
-					"osty damage"        : 3,
-					"draw on first play" : 1
+					"enemy" : {
+						"damage" :  3,
+						"source" : "osty"
+					},
+					"draw" : {
+						"draw"    :  1,
+						"trigger" : "first play",
+						"active"  : "turn"
+					}
 				},
 				"effects+" : {
-					"osty damage"        : 6
+					"enemy" : {
+						"damage" : 6
+					}
 				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Osty needs to be alive to get the draw", 
 					"Osty synergy",
@@ -391,15 +626,24 @@
 			},
 			{
 				"name"     : "Hang",
+				"type"     : "Attack",
+				"rarity"   : "Rare",
 				"effects"  : {
-					"energy"          : -1,
-					"damage"          : 10,
-					"debuff"          :  1,
-					"hang multiplier" :  2
+					"self" : {
+						"energy" : -1
+					},
+					"enemy" : {
+						"damage"          : 10,
+						"hang multiplier" :  2
+					}
 				},
 				"effects+" : {
-					"damage"          : 13
+					"enemy" : {
+						"damage" : 13
+					}
 				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Needs second copy or replay",
 					"Counts as debuff, so procs Sleight of Flesh"
@@ -407,13 +651,25 @@
 			},
 			{
 				"name"     : "Undeath",
+				"type"     : "Skill",
+				"rarity"   : "Rare",
 				"effects"  : {
-					"block"                   : 7,
+					"self" : {
+						"block" : 7
+					},
+					"card creation" : {
+						"copy"     :  1,
+						"location" : "Discard Pile"
+					},
 					"undeath in discard pile" : 1
 				},
 				"effects+" : {
-					"block"                   : 7
+					"self" : {
+						"block" : 7
+					}
 				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Can bloat deck if you need a looping deck",
 					"Buys time for powers",
@@ -424,14 +680,25 @@
 			},
 			{
 				"name"     : "Grave Warden",
+				"type"     : "Skill",
+				"rarity"   : "Common",
 				"effects"  : {
-					"energy"             : -1,
-					"block"              :  8,
-					"souls in draw pile" :  1
+					"self" : {
+						"energy" : -1,
+						"block"  :  8
+					},
+					"card creation" : {
+						"Soul"     :  1,
+						"location" : "Draw Pile"
+					}
 				},
 				"effects+" : {
-					"block"              : 11
+					"self" : {
+						"block" : 11
+					}
 				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Can help overblock",
 					"Dorito and Aeonglass can mess with strategy, but one soul is usually not bad"
@@ -439,15 +706,26 @@
 			},
 			{
 				"name"     : "End of Days",
+				"type"     : "Skill",
+				"rarity"   : "Rare",
 				"effects"  : {
-					"energy"                            :  -3,
-					"doom"                              :  29,
-					"target"                            : "all enemies",
-					"kill enemies with sufficient doom" :  true
+					"self" : {
+						"energy" :  -3
+					},
+					"all enemies" : {
+						"doom" :  29,
+						"instakill" : {
+							"trigger" : "doom > hp"
+						}
+					}
 				},
 				"effects+" : {
-					"doom"                              :  37
+					"all enemies" : {
+						"doom" :  37
+					}
 				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Strong early",
 					"Falls off hard",
@@ -456,11 +734,43 @@
 			},
 			{
 				"name"     : "Borrowed Time",
-				"notes"    : [ "Works with Danse Macabre", "Good with Ice Cream" ]
+				"type"     : "Skill",
+				"rarity"   : "Uncommon",
+				"effects"  : {
+					"self" : {
+						"energy" : 4
+					},
+					"all cards this turn" : {
+						"energy cost" : 1
+					}
+				},
+				"effects+" : {
+					"self" : {
+						"energy" : 6
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
+				"notes"     : [ "Works with Danse Macabre", "Good with Ice Cream" ]
 			},
 			{
-				"name"     : "Afterlife",
-				"notes"    : [
+				"name"      : "Afterlife",
+				"type"      : "Skill",
+				"rarity"    : "Common",
+				"effects"   : {
+					"self"  : {
+						"energy" : -1,
+						"summon" :  6
+					}
+				},
+				"effects+"  : {
+					"self"  : {
+						"summon" :  9
+					}
+				},
+				"keywords"  : [ "Exhaust" ],
+				"keywords+" : [ "Exhaust" ],
+				"notes"     : [
 					"Upgrade is really powerful",
 					"Good for scaling damage into Aeon",
 					"Good early game"
@@ -469,8 +779,25 @@
 		],
 		"B" : [
 			{
-				"name"     : "Transfigure",
-				"notes"    : [
+				"name"      : "Transfigure",
+				"type"      : "Skill",
+				"rarity"    : "Rare",
+				"effects"   : {
+					"self"  : {
+						"energy" : -1
+					},
+					"card"  : {
+						"selection"            : "chosen",
+						"location"             : "hand",
+						"replay"               :  1,
+						"energy cost increase" :  1
+					}
+				},
+				"effects+"  : {
+				},
+				"keywords"  : [ "Exhaust" ],
+				"keywords+" : [],
+				"notes"     : [
 					"Solves long fights to outscale the enemy",
 					"Good on No Escape",
 					"Good on Hang",
@@ -480,6 +807,27 @@
 			},
 			{
 				"name"     : "Spur",
+				"type"     : "Skill",
+				"rarity"   : "Uncommon",
+				"effects"   : {
+					"self" : {
+						"energy" : -1,
+						"summon" :  3
+					},
+					"osty" : {
+						"health" :  5
+					}
+				},
+				"effects+"  : {
+					"self" : {
+						"summon" :  5
+					},
+					"osty" : {
+						"health" :  7
+					}
+				},
+				"keywords"  : [ "Retain" ],
+				"keywords+" : [ "Retain" ],
 				"notes"    : [
 					"Upgrade is really good",
 					"Good with Retain"
@@ -487,18 +835,82 @@
 			},
 			{
 				"name"     : "No Escape",
+				"type"     : "Skill",
+				"rarity"   : "Uncommon",
+				"effects"   : {
+					"self" : {
+						"energy" : -1
+					},
+					"enemy" : {
+						"doom" : 10,
+						"extra doom" : {
+							"doom" : 5,
+							"times applied" : "floor(prior doom / 10)"
+						}
+					}
+				},
+				"effects+"  : {
+					"enemy" : {
+						"doom" : 15
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [ "Only good with other doom generation" ]
 			},
 			{
 				"name"     : "Countdown",
+				"type"     : "Power",
+				"rarity"   : "Uncommon",
+				"effects"   : {
+					"random enemy" : {
+						"doom"    :  6,
+						"trigger" : "turn start"
+					}
+				},
+				"effects+"  : {
+					"random enemy" : {
+						"doom"    :  9
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [ "Allows you to spend all your energy on block", "Good in statue fight", "Good with No Escape", "Really good with Death's Door" ]
 			},
 			{
 				"name"     : "Sow",
+				"type"     : "Attack",
+				"rarity"   : "Skill",
+				"effects"   : {
+					"all enemies" : {
+						"damage" : 8
+					}
+				},
+				"effects+"  : {
+					"all enemies" : {
+						"damage" : 11
+					}
+				},
+				"keywords"  : [ "Retain" ],
+				"keywords+" : [ "Retain" ],
 				"notes"    : [ "Doesn't interfere with looping decks because of Retain", "Deals with Parasite and Cockroaches" ]
 			},
 			{
 				"name"     : "Calcify",
+				"type"     : "Power",
+				"rarity"   : "Uncommon",
+				"effects"   : {
+					"osty" : {
+						"strength" : 4
+					}
+				},
+				"effects+"  : {
+					"osty" : {
+						"strength" : 6
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Best in early game",
 					"Really good with any extra Osty attack",
@@ -507,22 +919,112 @@
 			},
 			{
 				"name"     : "Invoke",
+				"type"     : "Skill",
+				"rarity"   : "Common",
+				"effects"  : {
+					"self" : {
+						"energy"  : -1
+					},
+					"next turn" : {
+						"summon"  :  2,
+						"energy"  :  2,
+						"trigger" : "next turn"
+					}
+				},
+				"effects+"  : {
+					"next turn" : {
+						"summon"  : 3,
+						"energy"  : 3
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [ "Invoke is mainly good for the energy" ]
 			},
 			{
 				"name"     : "Pull Aggro",
+				"type"     : "Skill",
+				"rarity"   : "Common",
+				"effects"   : {
+					"self" : {
+						"energy" : -2,
+						"summon" :  4,
+						"block"  :  7
+					}
+				},
+				"effects+"  : {
+					"self" : {
+						"summon" :  5,
+						"block"  :  9
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [ "Good with boosting the block", "Good first block card" ]
 			},
 			{
 				"name"     : "Melancholy",
+				"type"     : "Skill",
+				"rarity"   : "Uncommon",
+				"effects"   : {
+					"self" : {
+						"block" : 13
+					},
+					"energy cost" : {
+						"energy cost" :  -1,
+						"trigger"     : "any death"
+					}
+				},
+				"effects+"  : {
+					"self" : {
+						"block" : 17
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [ "Good with Bone Shards", "Only good for below curve", "Might need Danse Macabre", "Can bail you out in a bad run" ]
 			},
 			{
 				"name"     : "Oblivion",
+				"type"     : "Skill",
+				"rarity"   : "Rare",
+				"effects"   : {
+					"enemy" : {
+						"doom"    :  3,
+						"trigger" : "card play",
+						"active"  : "turn"
+					}
+				},
+				"effects+"  : {
+					"enemy" : {
+						"doom"    :  4
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [ "Really good with Sleight of Flesh", "Can block a lot with Shroud", "Requires other cards to move up" ]
 			},
 			{
 				"name"     : "Sentry Mode",
+				"type"     : "Power",
+				"rarity"   : "Rare",
+				"effects"   : {
+					"self" : {
+						"energy" : -2
+					},
+					"card creation" : {
+						"Sweeping Gaze" :  1,
+						"trigger"       : "turn start",
+						"location"      : "hand"
+					}
+				},
+				"effects+"  : {
+					"self" : {
+						"energy" : -1
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Works with Calcify",
 					"Ethereal synergy",
@@ -531,10 +1033,45 @@
 			},
 			{
 				"name"     : "The Scythe",
+				"type"     : "Attack",
+				"rarity"   : "Rare",
+				"effects"   : {
+					"enemy" : {
+						"damage" : 13
+					},
+					"card" : {
+						"permanent damage increase" :  5
+					}
+				},
+				"effects+"  : {
+					"card" : {
+						"permanent damage increase" :  7
+					}
+				},
+				"keywords"  : [ "Exhaust" ],
+				"keywords+" : [ "Exhaust" ],
 				"notes"    : [ "Needs to be seen early", "Good with Lethality" ]
 			},
 			{
 				"name"     : "Death's Door",
+				"type"     : "Skill",
+				"rarity"   : "Uncommon",
+				"effects"   : {
+					"self" : {
+						"block" : 6
+					},
+					"bonus" : {
+						"times applied" :  3,
+						"trigger"       : "doom applied this turn"
+					}
+				},
+				"effects+"  : {
+					"self" : {
+						"block" : 7
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Works with Neurosurge applying Doom to yourself",
 					"Scales with Dexterity and Enchantments",
@@ -544,14 +1081,67 @@
 			},
 			{
 				"name"     : "Reap",
+				"type"     : "Attack",
+				"rarity"   : "Common",
+				"effects"   : {
+					"self" : {
+						"energy" : -3
+					},
+					"enemy" : {
+						"damage" : 27
+					}
+				},
+				"effects+"  : {
+					"enemy" : {
+						"damage" : 33
+					}
+				},
+				"keywords"  : [ "Retain" ],
+				"keywords+" : [ "Retain" ],
 				"notes"    : [ "Good early", "Early game early", "Good fight against eel and parasites" ]
 			},
 			{
 				"name"     : "Shroud",
+				"type"     : "Power",
+				"rarity"   : "Uncommon",
+				"effects"   : {
+					"self" : {
+						"energy"  : -1,
+						"block"   :  3,
+						"trigger" : "doom applied",
+						"active"  : "after"
+					}
+				},
+				"effects+"  : {
+					"self" : {
+						"block"   :  4
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [ "Gains roughly three block per turn", "Good for Dorito and Aeonglass" ]
 			},
 			{
 				"name"     : "Haunt",
+				"type"     : "Power",
+				"rarity"   : "Skill",
+				"effects"   : {
+					"self" : {
+						"energy" : -1
+					},
+					"random enemy" : {
+						"hp"      : -7,
+						"trigger" : "Soul play",
+						"active"  : "after"
+					}
+				},
+				"effects+"  : {
+					"random enemy" : {
+						"hp"      : -9
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Good with Capture Spirit",
 					"Needs soul synergy",
@@ -560,20 +1150,95 @@
 			},
 			{
 				"name"     : "Dredge",
+				"type"     : "Skill",
+				"rarity"   : "Uncommon",
+				"effects"   : {
+					"self" : {
+						"energy" : -1
+					},
+					"cards" : {
+						"selection" : "chosen",
+						"number"    :  3,
+						"from"      : "Discard Pile",
+						"to"        : "Hand"
+					}
+				},
+				"effects+"  : {
+				},
+				"keywords"  : [ "Exhaust" ],
+				"keywords+" : [ "Exhaust", "Retain" ],
 				"notes"    : [ "Upgrade gains Retain", "Still not good unless you have energy gen or zero-cost cards", "Good with Borrowed Time" ]
 			},
 			{
 				"name"     : "Debilitate",
+				"type"     : "Attack",
+				"rarity"   : "Uncommon",
+				"effects"   : {
+					"self" : {
+						"energy" : -1
+					},
+					"enemy" : {
+						"damage"     : 10,
+						"debilitate" :  2
+					}
+				},
+				"effects+"  : {
+					"enemy" : {
+						"damage"     : 12,
+						"debilitate" :  3
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [ "Vulnerable is not really useful", "Do not pick to speculate if you don't have weak.", "Probably not in Act One" ]
 			},
 			{
 				"name"     : "Negative Pulse",
+				"type"     : "Skill",
+				"rarity"   : "Uncommon",
+				"effects"   : {
+					"self" : {
+						"energy" : -1,
+						"block"  :  5
+					},
+					"all enemies" : {
+						"doom" : 7
+					}
+				},
+				"effects+"  : {
+					"self" : {
+						"energy" : -1,
+						"block"  :  6
+					},
+					"all enemies" : {
+						"doom" : 11
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Good with AOE fights"
 				]
 			},
 			{
 				"name"     : "Defile",
+				"type"     : "",
+				"rarity"   : "",
+				"effects"   : {
+					"self" : {
+						"energy" : -1
+					},
+					"enemy" : {
+						"damage" : 13
+					}
+				},
+				"effects+"  : {
+					"enemy" : {
+						"damage" : 17
+					}
+				},
+				"keywords"  : [ "Ethereal" ],
+				"keywords+" : [ "Ethereal" ],
 				"notes"    : [
 					"May need to pick early game especially in Overgrowth",
 					"Would be good on Ironclad"
@@ -581,6 +1246,23 @@
 			},
 			{
 				"name"     : "High Five",
+				"type"     : "Attack",
+				"rarity"   : "Uncommon",
+				"effects"   : {
+					"all enemies" : {
+						"damage"     :  11,
+						"vulnerable" :   2,
+						"source"     : "osty"
+					}
+				},
+				"effects+"  : {
+					"all enemies" : {
+						"damage"     :  13,
+						"vulnerable" :   3
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Works with Danse Macabre",
 					"Vulnerable for two turns is good",
@@ -590,6 +1272,29 @@
 			},
 			{
 				"name"     : "Pull from Below",
+				"type"     : "Attack",
+				"rarity"   : "Uncommon",
+				"effects"  : {
+					"self" : {
+						"energy" : -1
+					},
+					"enemy" : {
+						"damage"        : 5,
+						"times applied" : 0
+					},
+					"card"  : {
+						"times applied increase" :  1,
+						"trigger"                : "ethereal play",
+						"active"                 : "always"
+					}
+				},
+				"effects+"  : {
+					"enemy" : {
+						"damage" :  7
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Can be a late-game damage solve",
 					"Possibly bad in a lot of situations, but one-card solves against certain fights"
@@ -597,12 +1302,38 @@
 			},
 			{
 				"name"     : "Eidolon",
+				"type"     : "Skill",
+				"rarity"   : "Rare",
+				"effects"   : {
+					"self" : {
+						"energy" : -2
+					}
+				},
+				"effects+"  : {
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
-					"Only good for Aeonglass if you have nothing else"
+					"Only good for Aeonglass if you have nothing else",
+					"Currently outdated, but it Exhausted all your cards and gave you Intangible."
 				]
 			},
 			{
 				"name"     : "Time's Up",
+				"type"     : "Attack",
+				"rarity"   : "Rare",
+				"effects"   : {
+					"self" : {
+						"energy" : -2
+					},
+					"enemy" : {
+						"damage" : "enemy's doom"
+					}
+				},
+				"effects+"  : {
+				},
+				"keywords"  : [],
+				"keywords+" : [ "Retain" ],
 				"notes"    : [
 					"Good against bosses",
 					"Not played in Hallways",
@@ -614,6 +1345,25 @@
 		"C" : [
 			{
 				"name"     : "Cleanse",
+				"type"     : "Skill",
+				"rarity"   : "Uncommon",
+				"effects"   : {
+					"self" : {
+						"energy" : -1,
+						"summon" :  3
+					},
+					"card exhaust" : {
+						"selection" : "chosen",
+						"location"  : "Draw Pile"
+					}
+				},
+				"effects+"  : {
+					"self" : {
+						"summon" : 5
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Overrated for solving Aeonglass",
 					"Not good on first turn",
@@ -622,6 +1372,24 @@
 			},
 			{
 				"name"     : "Seance",
+				"type"     : "Skill",
+				"rarity"   : "Rare",
+				"effects"   : {
+					"self" : {
+						"energy" : -1
+					},
+					"card transform" : {
+						"location" : "Draw Pile",
+						"to"       : "Soul"
+					}
+				},
+				"effects+"  : {
+					"self" : {
+						"energy" : 0
+					}
+				},
+				"keywords"  : [ "Ethereal" ],
+				"keywords+" : [ "Ethereal" ],
 				"notes"    : [
 					"Needs the upgrade (Drops cost to 0)",
 					"Can deal with Statuses from enemies, but too slow",
@@ -630,6 +1398,31 @@
 			},
 			{
 				"name"     : "Sic 'Em",
+				"type"     : "Attack",
+				"rarity"   : "Uncommon",
+				"effects"   : {
+					"self" : {
+						"energy" : -1
+					},
+					"summon" : {
+						"summon"  :  3,
+						"trigger" : "osty attacks",
+						"active"  : "this turn after"
+					},
+					"enemy" : {
+						"damage" : 5
+					}
+				},
+				"effects+"  : {
+					"summon" : {
+						"summon"  : 4
+					},
+					"enemy" : {
+						"damage" : 6
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Can work with Fetch + Calcify Package",
 					"Multiple copies can do a lot in one turn"
@@ -637,6 +1430,17 @@
 			},
 			{
 				"name"     : "Wisp",
+				"type"     : "Skill",
+				"rarity"   : "Necrobinder",
+				"effects"   : {
+					"self" : {
+						"energy" : 1
+					}
+				},
+				"effects+"  : {
+				},
+				"keywords"  : [ "Exhaust" ],
+				"keywords+" : [ "Exhaust", "Retain" ],
 				"notes"    : [
 					"You'll know when you need energy",
 					"Much better upgraded",
@@ -645,6 +1449,28 @@
 			},
 			{
 				"name"     : "Snap",
+				"type"     : "Attack",
+				"rarity"   : "Common",
+				"effects"   : {
+					"self" : {
+						"energy" : -1
+					},
+					"card" : {
+						"selection" : "chosen",
+						"retain"    :  true
+					},
+					"enemy" : {
+						"damage" :  7,
+						"source" : "osty"
+					}
+				},
+				"effects+"  : {
+					"enemy" : {
+						"damage" : 10
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"You can use Retain to keep bad cards in your hand to avoid blocks",
 					"Has been used to solve Soul Fish"
@@ -652,12 +1478,50 @@
 			},
 			{
 				"name"     : "Rattle",
+				"type"     : "Attack",
+				"rarity"   : "Uncommon",
+				"effects"   : {
+					"self" : {
+						"energy" : -1
+					},
+					"enemy" : {
+						"damage" : 7,
+						"times applied" : "1 + num osty attacks"
+					}
+				},
+				"effects+"  : {
+					"enemy" : {
+						"damage" : 9
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Needs a ton of Osty attacks to justify picking it"
 				]
 			},
 			{
 				"name"     : "Right Hand Hand",
+				"type"     : "Attack",
+				"rarity"   : "Uncommon",
+				"effects"   : {
+					"enemy" : {
+						"damage" :  4,
+						"source" : "osty"
+					},
+					"card" : {
+						"moves to" : "hand",
+						"trigger"  : "play >2 energy card",
+						"active"   : "after"
+					}
+				},
+				"effects+"  : {
+					"enemy" : {
+						"damage" : 6
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Good with Calcify",
 					"Bad with Borrowed Time"
@@ -665,6 +1529,21 @@
 			},
 			{
 				"name"     : "Blight Strike",
+				"type"     : "Attack",
+				"rarity"   : "Common",
+				"effects"   : {
+					"enemy" : {
+						"damage" :  8,
+						"doom"   : "applied damage"
+					}
+				},
+				"effects+"  : {
+					"enemy" : {
+						"damage" : 10
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Works really nicely with Lethality",
 					"Bad for over-blocking"
@@ -672,18 +1551,77 @@
 			},
 			{
 				"name"     : "Death March",
+				"type"     : "Attack",
+				"rarity"   : "Uncommon",
+				"effects"   : {
+					"self" : {
+						"energy" : -1
+					},
+					"enemy" : {
+						"damage" : "8 + 4 * cards_drawn_this_turn"
+					}
+				},
+				"effects+"  : {
+					"enemy" : {
+						"damage" : "9 + 6 * cards_drawn_this_turn"
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Needs a lot of Souls"
 				]
 			},
 			{
 				"name"     : "Squeeze",
+				"type"     : "Attack",
+				"rarity"   : "Rare",
+				"effects"   : {
+					"self" : {
+						"energy" : -3
+					},
+					"enemy" : {
+						"damage" : "25 + 5 * num_osty_attacks"
+					}
+				},
+				"effects+"  : {
+					"enemy" : {
+						"damage" : "30 + 6 * num_osty_attacks"
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Rarely does more than 35 - 40 damage"
 				]
 			},
 			{
 				"name"     : "Drain Power",
+				"type"     : "Attack",
+				"rarity"   : "Common",
+				"effects"   : {
+					"self" : {
+						"energy" : -1
+					},
+					"enemy" : {
+						"damage" : 10
+					},
+					"card upgrade" : {
+						"number"   :  2,
+						"location" : "Discard Pile"
+					}
+				},
+				"effects+"  : {
+					"enemy" : {
+						"damage" : 12
+					},
+					"card upgrade" : {
+						"number"   :  3,
+						"location" : "Discard Pile"
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Best in Act One",
 					"Desperation pick for long fights"
@@ -691,6 +1629,21 @@
 			},
 			{
 				"name"     : "Poke",
+				"type"     : "Attack",
+				"rarity"   : "Common",
+				"effects"   : {
+					"enemy" : {
+						"damage" :  6,
+						"source" : "osty"
+					}
+				},
+				"effects+"  : {
+					"enemy" : {
+						"damage" :  9
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Desperation pick",
 					"Works with Calcify",
@@ -701,16 +1654,78 @@
 			},
 			{
 				"name"     : "Scourge",
+				"type"     : "Skill",
+				"rarity"   : "Common",
+				"effects"   : {
+					"self" : {
+						"energy" : -1,
+						"draw"   :  1
+					},
+					"enemy" : {
+						"doom" : 13
+					}
+				},
+				"effects+"  : {
+					"self" : {
+						"draw"   :  2
+					},
+					"enemy" : {
+						"doom"   : 16
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [ "Decently powerful upgrade", "Possibly good with No Escape" ]
 			},
 			{
 				"name"     : "Sculpting Strike",
-				"notes"    : [
+				"type"     : "Attack",
+				"rarity"   : "Common",
+				"effects"   : {
+					"self" : {
+						"energy" : -1
+					},
+					"enemy" : {
+						"damage" :  9
+					},
+					"card" : {
+						"selection" : "chosen",
+						"location"  : "hand",
+						"ethereal"  :  1
+					}
+				},
+				"effects+"  : {
+					"enemy" : {
+						"damage" : 12
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
+				"notes"     : [
 					"Can desperation solve a boss"
 				]
 			},
 			{
 				"name"     : "Necro Mastery",
+				"type"     : "Power",
+				"rarity"   : "Rare",
+				"effects"   : {
+					"self" : {
+						"energy" : -2,
+						"summon" :  5
+					},
+					"all enemies" : {
+						"damage"  : "osty's HP loss",
+						"trigger" : "osty loses HP"
+					}
+				},
+				"effects+"  : {
+					"self" : {
+						"summon" : 8
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Doesn't block the turn you play it",
 					"Only a solution to Act one multi-enemy fights"
@@ -718,20 +1733,97 @@
 			},
 			{
 				"name"     : "Devour Life",
+				"type"     : "Power",
+				"rarity"   : "Rare",
+				"effects"   : {
+					"self" : {
+						"energy" : -1
+					},
+					"summon" : {
+						"summon"  :  1,
+						"trigger" : "Soul play"
+					}
+				},
+				"effects+"  : {
+					"summon" : {
+						"summon" :  2
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [ "Needs to be upgraded to be good", "Requires Capture Soul", "Hard countered by Aeonglass and Dorito" ]
 			},
 			{
 				"name"     : "Sacrifice",
+				"type"     : "",
+				"rarity"   : "",
+				"effects"   : {
+					"self" : {
+						"energy" : -1,
+						"block"  : "3 * osty_max_hp"
+					},
+					"osty" : {
+						"health" : "to zero"
+					}
+				},
+				"effects+"  : {
+					"self" : {
+						"energy" : 0
+					}
+				},
+				"keywords"  : [ "Retain" ],
+				"keywords+" : [ "Retain" ],
 				"notes"    : [ "Upgrades to zero energy", "Osty rarely has low HP and high Max HP" ]
 			},
 			{
 				"name"     : "Reave",
+				"type"     : "Attack",
+				"rarity"   : "Common",
+				"effects"   : {
+					"self" : {
+						"energy" : -1
+					},
+					"enemy" : {
+						"damage" : 10
+					},
+					"card creation" : {
+						"Soul"     :  1,
+						"location" : "Draw Pile"
+					}
+				},
+				"effects+"  : {
+					"enemy" : {
+						"damage" : 13
+					},
+					"card creation" : {
+						"Soul"     :  0,
+						"Soul+"    :  1,
+						"location" : "Draw Pile"
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Damage is worse than block, so this is worse than Grave Warden"
 				]
 			},
 			{
 				"name"     : "Parse",
+				"type"     : "Skill",
+				"rarity"   : "Uncommon",
+				"effects"   : {
+					"self" : {
+						"energy" : -1,
+						"draw"   :  3
+					}
+				},
+				"effects+"  : {
+					"self" : {
+						"draw" : 4
+					}
+				},
+				"keywords"  : [ "Ethereal" ],
+				"keywords+" : [ "Ethereal" ],
 				"notes"    : [
 					"Needs a lot of energy",
 					"Capture Spirit is better"
@@ -739,12 +1831,50 @@
 			},
 			{
 				"name"     : "Veilpiercer",
+				"type"     : "Attack",
+				"rarity"   : "Uncommon",
+				"effects"   : {
+					"self" : {
+						"energy" : -1
+					},
+					"enemy" : {
+						"damage" : 10
+					},
+					"card" : {
+						"tag"         : "Ethereal",
+						"energy cost" : 0
+					}
+				},
+				"effects+"  : {
+					"enemy" : {
+						"damage" : 13
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Only works with Ethereal cards"
 				]
 			},
 			{
 				"name"     : "Misery",
+				"type"     : "Attack",
+				"rarity"   : "Rare",
+				"effects"   : {
+					"enemy" : {
+						"damage" : 7
+					},
+					"other enemies" : {
+						"debuffs" : "all"
+					}
+				},
+				"effects+"  : {
+					"enemy" : {
+						"damage" : 7
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [ "Retain" ],
 				"notes"    : [
 					"Doesn't work well with damage energy",
 					"Not really needed for multi-enemy attacks",
@@ -754,16 +1884,76 @@
 			},
 			{
 				"name"     : "Severance",
+				"type"     : "Attack",
+				"rarity"   : "Uncommon",
+				"effects"   : {
+					"self" : {
+						"energy" : -2
+					},
+					"enemy" : {
+						"damage" : 13
+					},
+					"card creation" : {
+						"Soul"     : 1,
+						"location" : [ "Hand", "Draw Pile", "Discard Pile" ]
+					}
+				},
+				"effects+"  : {
+					"enemy" : {
+						"damage" : 18
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [ "Doesn't do enough damage to justify energy cost", "Good with a lot of energy, but is rare", "Possible early game desparation pickup" ]
 			},
 			{
 				"name"     : "Flatten",
+				"type"     : "Attack",
+				"rarity"   : "Common",
+				"effects"   : {
+					"self" : {
+						"energy" : -2
+					},
+					"enemy" : {
+						"damage" : 12
+					},
+					"cost" : {
+						"energy cost" :  0,
+						"trigger"     : "osty attack",
+						"active"      : "before"
+					}
+				},
+				"effects+"  : {
+					"enemy" : {
+						"damage" : 12
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [ "Good for small decks only in early game", "Maybe a high Osty density" ]
 			}
 		],
 		"D" : [
 			{
 				"name"     : "Bury",
+				"type"     : "Attack",
+				"rarity"   : "Uncommon",
+				"effects"   : {
+					"self" : {
+						"energy" : -4
+					},
+					"enemy" : {
+						"damage" : 52
+					}
+				},
+				"effects+"  : {
+					"enemy" : {
+						"damage" : 63
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Only good if you have Snecko",
 					"Only good in Act One"
@@ -771,6 +1961,23 @@
 			},
 			{
 				"name"     : "Soul Storm",
+				"type"     : "Attack",
+				"rarity"   : "Rare",
+				"effects"   : {
+					"self" : {
+						"energy" : -1
+					},
+					"enemy" : {
+						"damage" : "9 + 4 * num_exhausted_souls"
+					}
+				},
+				"effects+"  : {
+					"enemy" : {
+						"damage" : "9 + 6 * num_exhausted_souls"
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Takes too long to get good",
 					"Dorito and Aeonglass punish this too hard",
@@ -779,6 +1986,29 @@
 			},
 			{
 				"name"     : "Graveblast",
+				"type"     : "Attack",
+				"rarity"   : "Common",
+				"effects"   : {
+					"self" : {
+						"energy" : -1
+					},
+					"enemy" : {
+						"damage" : 4
+					},
+					"cards" : {
+						"selection" : "chosen",
+						"number"    :  1,
+						"from"      : "Discard Pile",
+						"to"        : "Hand"
+					}
+				},
+				"effects+"  : {
+					"enemy" : {
+						"damage" : 6
+					}
+				},
+				"keywords"  : [ "Exhaust" ],
+				"keywords+" : [],
 				"notes"    : [
 					"Damage is bad",
 					"You need to have already played the card",
@@ -787,6 +2017,25 @@
 			},
 			{
 				"name"     : "Fear",
+				"type"     : "Attack",
+				"rarity"   : "Common",
+				"effects"   : {
+					"self" : {
+						"energy" : -1
+					},
+					"enemy" : {
+						"damage"     : 7,
+						"vulnerable" : 1
+					}
+				},
+				"effects+"  : {
+					"enemy" : {
+						"damage"     : 8,
+						"vulnerable" : 2
+					}
+				},
+				"keywords"  : [],
+				"keywords+" : [],
 				"notes"    : [
 					"Needs to be upgraded to consider taking"
 				]

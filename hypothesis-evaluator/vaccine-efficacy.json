@@ -1,0 +1,74 @@
+{
+	"hypotheses" : {
+		"GOOD" : "Vaccines are Effective at Preventing Disease",
+		"BAD" : "Vaccines are Ineffective at Preventing Disease"
+	},
+	"constraints" : {
+		"GTD" : {
+			"full"  : "Diseases are Caused By Germs",
+			"prior" : 95
+		},
+		"MIS" : {
+			"full"  : "People Can Develop Immunity to Diseases After Infection",
+			"prior" : 95
+		},
+		"ACT" : {
+			"full"  : "Cells in the Immune System Take Proteins to Lymph Nodes to Activate Memory Cells",
+			"prior" : 95
+		},
+		"TRG" : {
+			"full"  : "Vaccines Trigger an Immune Response With Proteins",
+			"prior" : 95
+		}
+	},
+	"evidence" : {
+		"SPX" : "Smallpox Has Been Eradicated After Mass Vaccination",
+		"POL" : "Polio Has Been Eradicated After Mass Vaccination",
+		"DIP" : "Diphtheria Has Been Eradicated After Mass Vaccination",
+		"HIB" : "Haemophilus Influenzae Type B Has Been Eradicated After Mass Vaccination",
+		"MEA" : "Measles Cases Decreased from 3-4 Million Americans Per Year to a Few Thousand",
+		"PER" : "Pertussis Went from Killing Around 8,000 People in the US to Fewer than Twenty",
+		"TET" : "Tetanus Has Been Mostly Eradicated and Mostly Affects Unvaccinated People",
+		"COV" : "People Who Got a COVID Vaccine Were Significantly Less Likely to Get COVID and Severe Symptoms",
+		"WKF" : "Andrew Wakefield is the Most Obvious Grifter of All Time",
+		"OTH" : "There are Like Ten Other Diseases I Can't Put Here Because This Web App Only Accepts Ten Pieces of Evidence"
+	},
+	"order" : {
+		"hypotheses"  : [ "GOOD", "BAD" ],
+		"constraints" : [ "GTD", "MIS", "ACT", "TRG" ],
+		"evidence"    : [
+			"SPX",
+			"POL",
+			"DIP",
+			"HIB",
+			"MEA",
+			"PER",
+			"TET",
+			"COV",
+			"WKF",
+			"OTH"
+		]
+	},
+	"constraints to hypotheses" : [
+		[  5, 90 ],
+		[  5, 90 ],
+		[  5, 90 ],
+		[  5, 90 ],
+		[  5, 90 ],
+		[  5, 90 ],
+		[  5, 90 ],
+		[  5, 90 ],
+		[  5, 90 ],
+		[  5, 90 ],
+		[  5, 90 ],
+		[  5, 90 ],
+		[  5, 90 ],
+		[  5, 90 ],
+		[  5, 90 ],
+		[ 90,  5 ]
+	],
+	"hypothesis to evidence" : [
+		[ 95, 95, 95, 95, 95, 95, 95, 95, 95, 95 ],
+		[  5,  5,  5,  5,  5,  5,  5,  5,  5,  5 ]
+	]
+}
